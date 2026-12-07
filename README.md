@@ -1,13 +1,16 @@
-# VPN для ТВ — AmneziaWG для телевизоров Tuvio на Яндекс ТВ (YaOS)
+# VPN для ТВ — AmneziaWG и VLESS/Reality для телевизоров Tuvio на Яндекс ТВ (YaOS)
 
-![version](https://img.shields.io/badge/version-1.1.0-blue)
+![version](https://img.shields.io/badge/version-1.2.4-blue)
 ![os](https://img.shields.io/badge/Яндекс%20ТВ-YaOS%20(Android%2011)-FC3F1D)
-![protocol](https://img.shields.io/badge/protocol-AmneziaWG-6f42c1)
+![protocol](https://img.shields.io/badge/AmneziaWG%20%2B%20VLESS%2FReality-6f42c1)
 ![abi](https://img.shields.io/badge/ABI-armeabi--v7a%20%7C%20arm64--v8a-lightgrey)
+![license](https://img.shields.io/badge/license-Apache--2.0-lightgrey)
 
-VPN-клиент AmneziaWG для телевизоров **Tuvio с Яндекс ТВ (YaOS)**. Через VPN идут
-**только выбранные приложения** (например, YouTube), всё остальное — напрямую.
+VPN-клиент для телевизоров **Tuvio с Яндекс ТВ (YaOS)**. Работает с **AmneziaWG** и **Xray (VLESS + Reality)**.
+Через VPN идут **только выбранные приложения** (например, YouTube), всё остальное — напрямую.
 Управление пультом, Google Play не нужен.
+
+*A VPN client for Tuvio TVs on Yandex TV (YaOS): AmneziaWG and Xray VLESS/Reality, per-app tunneling, remote-control UI, no Google Play required. The interface is in Russian.*
 
 ## Для кого
 
@@ -17,30 +20,36 @@ VPN-клиент AmneziaWG для телевизоров **Tuvio с Яндекс
 
 | Модель | Прошивка | Статус |
 |---|---|---|
-| Tuvio TD43UFBSV1 | YaOS (Android 11) | ✅ проверено, YouTube через VPN работает |
+| Tuvio TD43UFBSV1 | YaOS (Android 11) | ✅ проверено: AmneziaWG и VLESS/Reality, YouTube через VPN работает |
 | Другие Tuvio с YaOS | — | скорее всего работает, не проверено |
 
 Проверили на другой модели — напишите в [Issues](../../issues), добавлю в таблицу.
 
-Нужен свой VPN-сервер Amnezia и файл конфигурации (`.vpn` из приложения Amnezia
-или `.conf` AmneziaWG). Сервер это приложение не даёт.
+Нужен свой VPN-сервер и файл или ссылка конфигурации. Сервер это приложение не даёт.
 
 ## Скачать
 
-**[⬇ Скачать VPN-TV-1.1.0.apk](releases/VPN-TV-1.1.0.apk)**
+**[⬇ VPN-TV-1.2.4.apk](../../releases/latest)** — последняя версия в разделе Releases.
+
+Обновление: установите новый APK поверх старого — настройки и конфигурации сохранятся.
 
 ## Возможности
 
+- **Два протокола:**
+  - **AmneziaWG** — `.conf` AmneziaWG/WireGuard или `.vpn` из клиента Amnezia;
+  - **Xray VLESS + Reality** (с 1.2.0) — ссылка `vless://…`, JSON-конфиг Xray или `vpn://` из Amnezia с Xray. В JSON-конфиге Xray принимаются также VMess, Trojan и Shadowsocks (с TLS или Reality); ссылкой — только `vless://`. Транспорты: TCP, WebSocket, gRPC, XHTTP.
 - VPN только для отмеченных приложений, остальные — напрямую.
-- Импорт конфигурации с флешки: `.vpn` из клиента Amnezia или `.conf` AmneziaWG/WireGuard.
+- Импорт конфигурации с флешки, несколько конфигураций с выбором активной.
 - Автоматическое переподключение при обрыве сети или недоступном сервере.
 - Автоподключение при запуске.
-- Диагностика: IP через VPN и напрямую.
+- Диагностика: IP через VPN и напрямую, последние строки журнала прямо на экране.
 - Журнал ошибок с выгрузкой на флешку (ключи VPN в него не пишутся).
+
+**Безопасность Xray.** Небезопасные настройки отклоняются при импорте: `security=none`, `allowInsecure`. Ядро Xray слушает только `127.0.0.1` на случайном порту с паролем, так что другие приложения телевизора не могут им воспользоваться.
 
 ## Установка
 
-1. Скопируйте APK и свой файл конфигурации (`.vpn` / `.conf`) на флешку, вставьте её в телевизор.
+1. Скопируйте APK и свой файл конфигурации (`.vpn`, `.conf`, `.json` или текстовый файл со ссылкой `vless://`) на флешку, вставьте её в телевизор.
 2. Файловый менеджер телевизора → флешка → APK → **Установить**.
    Если спросит про «Неизвестные источники» — разрешите.
 3. Запустите **«VPN для ТВ»**.
@@ -53,23 +62,30 @@ VPN-клиент AmneziaWG для телевизоров **Tuvio с Яндекс
 После импорта флешку можно вынуть. **Файл конфигурации содержит ключ вашего VPN —
 удалите его с флешки.**
 
-Обновление: установите новый APK поверх — настройки сохранятся.
-
 ## Журнал ошибок
 
 **ДИАГНОСТИКА → СОХРАНИТЬ ЖУРНАЛ НА ФЛЕШКУ** → выберите флешку → **Сохранить**.
 Появится файл `vpn-log-….txt`, его можно открыть на компьютере.
+Если прошивка не даёт сохранить файл, последние 16 строк журнала видны прямо на экране «Диагностика» — их можно сфотографировать.
 
 ## Ограничения
 
 - Автоподключение после перезагрузки телевизора зависит от прошивки.
 - Если приложение само использует защищённый DNS (DoH/DoT), подменить его VPN не может,
   но такой трафик всё равно идёт через туннель.
+- На YaOS нет отладки по ADB, поэтому диагностика на телевизоре — только через экран «Диагностика» и журнал.
+
+## История версий
+
+- **1.2.4** — режим Xray (VLESS/Reality) работает на телевизоре: исправлена ложная проверка связи, из-за которой ядро перезапускалось каждые ~30 секунд и появлялось «Сервер не отвечает». Журнал на экране диагностики.
+- **1.2.0** — добавлен Xray: VLESS/Reality, ссылки `vless://`, JSON Xray, `vpn://` с Xray.
+- **1.1.0** — журнал на устройстве и выгрузка на флешку.
+- **1.0.0** — первая версия: AmneziaWG только для выбранных приложений.
 
 ## Основано на
 
-[amnezia-vpn/amneziawg-android](https://github.com/amnezia-vpn/amneziawg-android) (Apache-2.0)
-и amneziawg-go (MIT). VPN-протокол и криптография не изменены.
+- [amnezia-vpn/amneziawg-android](https://github.com/amnezia-vpn/amneziawg-android) (Apache-2.0) и amneziawg-go (MIT) — протокол и криптография не изменены;
+- [amnezia-vpn/amnezia-libxray](https://github.com/amnezia-vpn/amnezia-libxray) v1.0.3 (MIT): [Xray-core](https://github.com/XTLS/Xray-core) (MPL-2.0, без изменений) и tun2socks.
 
 ## Лицензия
 
