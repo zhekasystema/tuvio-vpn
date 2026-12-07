@@ -70,3 +70,7 @@ VPN-клиент AmneziaWG для телевизоров **Tuvio с Яндекс
 
 [amnezia-vpn/amneziawg-android](https://github.com/amnezia-vpn/amneziawg-android) (Apache-2.0)
 и amneziawg-go (MIT). VPN-протокол и криптография не изменены.
+
+## Лицензия
+
+[Apache-2.0](LICENSE), как у исходного проекта amneziawg-android.
